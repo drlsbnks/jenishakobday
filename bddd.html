@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🎉 Happy 17th Birthday Jeri!</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+h1 {
+  font-size: 3em;
+  margin-top: 100px;
+  text-shadow: 2px 2px 10px #000;
+}
+
+p {
+  font-size: 1.5em;
+  max-width: 700px;
+  margin: 20px auto 50px auto;
+}
+
+button {
+  padding: 15px 35px;
+  border-radius: 30px;
+  border: none;
+  background: #ff4081;
+  color: white;
+  font-size: 1.2em;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+
+button:hover {
+  background: #e91e63;
+  transform: scale(1.05);
+}
+
+.section {
+  display: none;
+  padding: 40px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 20px;
+  padding: 30px;
+}
+
+.gallery img,
+.gallery video {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+audio { margin-top: 20px; }
+
+#confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+</style>
+</head>
+<body>
+
+<h1>Happy 17th Birthday Jeri ko saag! 🎉</h1>
+<h1>Janma din ko subhakamana</h1>
+<p>Welcome to jeri ko saag ko birthday surprise! 💖✨ </p>
+<p> kripaya tala thichnu hola.</p>
+<button onclick="showSecretPage()">Continue 🎁</button>
+<p></p>
+<audio src="music2.mp3" autoplay loop controls></audio>
+
+<!-- Secret Pathways Section -->
+<div id="secretPage" style="display:none; margin-top:50px;">
+  <p>Enter the secret password to unlock your birthday surprises 🔐</p>
+  <input id="code" placeholder="Enter password" style="padding:12px 20px; border-radius:25px; border:none; font-size:1em; margin-top:15px;">
+  <button onclick="unlock()">Unlock</button>
+
+  <!-- Birthday Path -->
+  <div id="birthday" class="section" style="display:none; margin-top:30px;">
+    <h1>17 barsa ko subhakamana ps. 16 nai hos la bunu! 🎂</h1>
+    <p>You’re amazing 💖 Thank you for being you.jiskya🤣🤣 ✨</p>
+    <audio src="music1.mp3" autoplay loop controls></audio>
+  </div>
+
+  <!-- Memories Path -->
+  <div id="memories" class="section" style="display:none; margin-top:30px;">
+    <h1>💭Hamra paal haru😎🥲</h1>
+    <div class="gallery">
+      <img src="photo1.jpg">
+      <img src="photo2.jpg">
+      <img src="photo3.jpg">
+      <video src="video1.mp4" controls></video>
+      <video src="video2.mp4" controls></video>
+      <!-- Add more photos/videos up to 15 -->
+    </div>
+    <audio src="music2.mp3" autoplay loop controls></audio>
+  </div>
+
+  <!-- Fun Path -->
+  <div id="fun" class="section" style="display:none; margin-top:30px;">
+    <h1>😂 Secret Fun Zone bhannale timro embarrassing moment hehe</h1>
+    <video src="video3.mp4" controls style="width:80%; border-radius:20px;"></video>
+    <audio src="music3.mp3" autoplay loop controls></audio>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+// Random passwords
+const PATHS = {
+  birthday: "X9@kP17#z",
+  memories: "Qw7!Lm92$",
+  fun: "A8%rT@0Y"
+};
+
+// Show secret page
+function showSecretPage() {
+  document.getElementById("secretPage").style.display = "block";
+}
+
+// Unlock pathways
+function unlock() {
+  const c = document.getElementById("code").value;
+  document.querySelectorAll(".section").forEach(s => s.style.display = "none");
+
+  if(c === PATHS.birthday) { document.getElementById("birthday").style.display="block"; startConfetti(); }
+  else if(c === PATHS.memories) { document.getElementById("memories").style.display="block"; }
+  else if(c === PATHS.fun) { document.getElementById("fun").style.display="block"; }
+  else { alert("Wrong password 😜 Try again"); }
+}
+
+// Confetti
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+const pieces=[];
+for(let i=0;i<150;i++){
+  pieces.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*6+4,
+    c: `hsl(${Math.random()*360},100%,70%)`
+  });
+}
+function startConfetti(){
+  setInterval(()=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.c;
+      ctx.fill();
+      p.y += 2;
+      if(p.y>canvas.height) p.y=0;
+    });
+  },20);
+}
+
+// Start confetti on page load
+startConfetti();
+</script>
+
+</body>
+</html>
